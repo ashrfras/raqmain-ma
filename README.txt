@@ -77,8 +77,9 @@ Privacy policies are copied from the main applications:
 Keep the website policies in sync when the applications change.
 
 The logo and hero illustration are taken from the supplied raqmain-v2.html.
-The *-web.webp and *-favicon.png images are smaller versions of the existing
-studio and app icons. The original icons are kept in assets/.
+The *-web.webp images are smaller versions of the original app icons in assets/.
+All pages use assets/raqmain-favicon.svg for the browser tab icon, with
+assets/raqmain-favicon.png as a fallback. Both use the site palette.
 
 Production
 ----------

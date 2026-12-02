@@ -79,14 +79,13 @@ def breadcrumbs(links, current):
     )
 
 
-def page(content, title, description, path, favicon):
+def page(content, title, description, path):
     home = path == "/"
     return template(
         "base.html",
         title=escape(title),
         description=escape(description),
         path=escape(path),
-        favicon=favicon,
         extra_styles="" if home else '  <link rel="stylesheet" href="/assets/product-pages.css">',
         logo=LOGO,
         main_id="home" if home else "main",
@@ -189,19 +188,18 @@ def pages():
     yield "index.html", page(
         home_page(), f"رقمين | {HOME_TAGLINE}",
         "رقمين لصناعة التجارب الرقمية وتصميم تطبيقات للحياة اليومية.",
-        "/", "raqmain-favicon.png",
+        "/",
     )
     for slug, product in PRODUCTS.items():
         name = product["name"]
-        favicon = f"{slug}-favicon.png"
         yield f"{slug}/index.html", page(
             product_page(slug, product), f"{name} | رقمين",
-            product["description"], f"/{slug}/", favicon,
+            product["description"], f"/{slug}/",
         )
         yield f"{slug}/privacy.html", page(
             privacy_page(slug, product), f"سياسة خصوصية {name} | رقمين",
             f"سياسة خصوصية تطبيق {name} من رقمين، ومعلومات استخدام البيانات والتواصل.",
-            f"/{slug}/privacy", favicon,
+            f"/{slug}/privacy",
         )
 
 
